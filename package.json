@@ -1,31 +1,22 @@
 {
-  "name": "campushub",
+  "name": "student-management-system",
+  "version": "1.0.0",
+  "description": "Student Management System: Express + MongoDB Atlas, deployable to Google Cloud Run",
+  "main": "server.js",
   "private": true,
-  "version": "0.0.0",
-  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.9.0"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "start": "node server.js",
+    "dev": "node --env-file=.env --watch server.js",
+    "smoke": "bash scripts/smoke-test.sh",
+    "test:postman": "npx --yes newman@6 run postman/student-management.postman_collection.json"
   },
   "dependencies": {
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "react-router-dom": "^7.18.1"
-  },
-  "devDependencies": {
-    "@babel/core": "^7.29.7",
-    "@eslint/js": "^10.0.1",
-    "@rolldown/plugin-babel": "^0.2.3",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.3",
-    "babel-plugin-react-compiler": "^1.0.0",
-    "eslint": "^10.6.0",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.3",
-    "globals": "^17.7.0",
-    "vite": "^8.1.1"
+    "express": "^5.2.1",
+    "helmet": "^9.0.0",
+    "mongoose": "^9.13.0"
   }
 }

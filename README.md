@@ -1,18 +1,30 @@
-# React + Vite
+# Student Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Node.js + Express + MongoDB Atlas, deployable to Google Cloud Run.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+    cp .env.example .env    # then put your Atlas connection string in .env
+    npm ci
+    npm run dev             # http://localhost:8080
 
-## React Compiler
+## Test
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+    bash scripts/smoke-test.sh http://localhost:8080
+    npm run test:postman
 
-Note: This will impact Vite dev & build performances.
+## API
 
-## Expanding the ESLint configuration
+| Method | Path | Purpose |
+|---|---|---|
+| GET | /health | App and database status |
+| POST | /api/students | Create |
+| GET | /api/students | List (`page`, `limit`, `course`, `search`) |
+| GET | /api/students/:studentId | Read one |
+| PUT | /api/students/:studentId | Replace all editable fields |
+| PATCH | /api/students/:studentId | Update some fields |
+| DELETE | /api/students/:studentId | Delete |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Deploy
+
+See the deployment guide (SOLUTION.md) for the Cloud Run and Secret Manager commands.
